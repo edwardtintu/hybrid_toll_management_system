@@ -1,0 +1,10 @@
+
+fastapi
+uvicorn
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+scikit-learn
+joblib
+web3

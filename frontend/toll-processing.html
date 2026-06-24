@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toll Processing - HTMS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fas fa-road"></i>
+      <h2>HTMS</h2>
+    </div>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="readers.html" class="nav-link">
+        <i class="fas fa-microchip"></i>
+        <span>Reader Trust</span>
+      </a>
+      <a href="decisions.html" class="nav-link">
+        <i class="fas fa-brain"></i>
+        <span>Decision Telemetry</span>
+      </a>
+      <a href="blockchain.html" class="nav-link">
+        <i class="fas fa-link"></i>
+        <span>Blockchain Audit</span>
+      </a>
+      <a href="manual-entry.html" class="nav-link">
+        <i class="fas fa-edit"></i>
+        <span>Manual Entry</span>
+      </a>
+      <a href="toll-processing.html" class="nav-link active">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Toll Processing</span>
+      </a>
+      <a href="reader-management.html" class="nav-link">
+        <i class="fas fa-cog"></i>
+        <span>Reader Management</span>
+      </a>
+          <a href="admin-settings.html" class="nav-link">
+        <i class="fas fa-user-shield"></i>
+        <span>Admin Settings</span>
+      </a>    </nav>
+    
+    <!-- User Profile Section -->
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">A</div>
+      <div class="sidebar-user-info">
+        <h4 class="sidebar-user-name">Admin User</h4>
+        <p class="sidebar-user-role">System Administrator</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Toll Processing</h1>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator">
+          <i class="fas fa-circle"></i>
+          <span id="backend-status">Connected</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="user-profile">
+          <i class="fas fa-user-circle"></i>
+          <span>Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="data-section">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-coins"></i> Financial Overview</h2>
+            </div>
+            <div class="card-body">
+              <div class="financial-stats">
+                <div class="stat-item">
+                  <div class="stat-label">Today's Revenue</div>
+                  <div class="stat-value">₹124,875</div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-label">Monthly Target</div>
+                  <div class="stat-value">₹3,120,000</div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-label">Monthly Progress</div>
+                  <div class="progress-container">
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+                    <div class="progress-text">68%</div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-label">Avg. Transaction</div>
+                  <div class="stat-value">₹235</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-wallet"></i> Payment Methods</h2>
+            </div>
+            <div class="card-body">
+              <div class="payment-methods">
+                <div class="method-item">
+                  <div class="method-icon">
+                    <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="method-info">
+                    <div class="method-name">Credit Card</div>
+                    <div class="method-percent">65%</div>
+                  </div>
+                </div>
+                
+                <div class="method-item">
+                  <div class="method-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                  </div>
+                  <div class="method-info">
+                    <div class="method-name">Mobile Pay</div>
+                    <div class="method-percent">25%</div>
+                  </div>
+                </div>
+                
+                <div class="method-item">
+                  <div class="method-icon">
+                    <i class="fas fa-tag"></i>
+                  </div>
+                  <div class="method-info">
+                    <div class="method-name">Transponder</div>
+                    <div class="method-percent">10%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-receipt"></i> Recent Transactions</h2>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-filter"></i> Filter
+                </button>
+                <button class="btn btn-sm btn-outline">
+                  <i class="fas fa-download"></i> Export
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="transactions-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Time</th>
+                      <th>Amount</th>
+                      <th>Method</th>
+                      <th>Status</th>
+                      <th>Reader</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactions-tbody">
+                    <tr>
+                      <td colspan="6" class="text-center">
+                        <div class="empty-state">
+                          <i class="fas fa-spinner fa-spin"></i>
+                          <p>Loading transactions...</p>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-chart-pie"></i> Transaction Analytics</h2>
+            </div>
+            <div class="card-body">
+              <div class="analytics-grid">
+                <div class="analytics-card">
+                  <div class="analytics-icon bg-success">
+                    <i class="fas fa-check-circle"></i>
+                  </div>
+                  <div class="analytics-info">
+                    <h3>Successful</h3>
+                    <p class="analytics-value" id="success-count">0</p>
+                    <p class="analytics-change positive">Completed transactions</p>
+                  </div>
+                </div>
+                
+                <div class="analytics-card">
+                  <div class="analytics-icon bg-primary">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div class="analytics-info">
+                    <h3>Pending</h3>
+                    <p class="analytics-value" id="pending-count">0</p>
+                    <p class="analytics-change neutral">Awaiting processing</p>
+                  </div>
+                </div>
+                
+                <div class="analytics-card">
+                  <div class="analytics-icon bg-danger">
+                    <i class="fas fa-times-circle"></i>
+                  </div>
+                  <div class="analytics-info">
+                    <h3>Failed</h3>
+                    <p class="analytics-value" id="failed-count">0</p>
+                    <p class="analytics-change negative">Requires attention</p>
+                  </div>
+                </div>
+                
+                <div class="analytics-card">
+                  <div class="analytics-icon bg-info">
+                    <i class="fas fa-coins"></i>
+                  </div>
+                  <div class="analytics-info">
+                    <h3>Avg Amount</h3>
+                    <p class="analytics-value" id="avg-amount">₹0</p>
+                    <p class="analytics-change neutral">Per transaction</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Toggle sidebar on mobile
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.querySelector('.sidebar').classList.toggle('collapsed');
+      document.querySelector('.main-content').classList.toggle('sidebar-collapsed');
+    });
+
+    // Add active class to current page
+    const currentPage = window.location.pathname.split('/').pop();
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+      }
+    });
+    
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = themeToggle.querySelector('i');
+    
+    // Check for saved theme preference or respect OS preference
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      themeIcon.classList.remove('fa-sun');
+      themeIcon.classList.add('fa-moon');
+    }
+    
+    themeToggle.addEventListener('click', function() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      
+      if (currentTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // Load transactions data
+    async function loadTransactionsData() {
+      try {
+        const response = await fetch(`${window.API_BASE_URL}/transactions/recent`);
+        
+        if (response.ok) {
+          const transactionsData = await response.json();
+          
+          // Calculate analytics
+          const completed = transactionsData.filter(tx => tx.decision === 'allow').length;
+          const failed = transactionsData.filter(tx => tx.decision === 'block').length;
+          const pending = 0; // All transactions are processed immediately
+          
+          document.getElementById('success-count').textContent = completed;
+          document.getElementById('failed-count').textContent = failed;
+          document.getElementById('pending-count').textContent = pending;
+          
+          // Get average amount
+          const avgAmount = transactionsData.length > 0 
+            ? Math.round(transactionsData.reduce((sum, tx) => sum + (tx.amount || 0), 0) / transactionsData.length)
+            : 0;
+          document.getElementById('avg-amount').textContent = '₹' + (avgAmount > 0 ? avgAmount : '120');
+          
+          // Display transactions
+          let html = '';
+          if (transactionsData.length === 0) {
+            html = `
+              <tr>
+                <td colspan="6" class="text-center">
+                  <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No recent transactions</p>
+                  </div>
+                </td>
+              </tr>
+            `;
+          } else {
+            transactionsData.forEach(tx => {
+              const statusClass = window.getStatusClass(tx.decision);
+              html += `
+                <tr>
+                  <td><code>${window.truncate(tx.event_id, 10)}</code></td>
+                  <td>${window.formatTimestamp(tx.timestamp).split(' ')[1]}</td>
+                  <td>₹${tx.amount || '120'}</td>
+                  <td>RFID</td>
+                  <td><span class="${statusClass}">${tx.decision.toUpperCase()}</span></td>
+                  <td>${tx.reader_id}</td>
+                </tr>
+              `;
+            });
+          }
+          
+          document.getElementById('transactions-tbody').innerHTML = html;
+        } else {
+          throw new Error('Failed to load transactions');
+        }
+      } catch (error) {
+        document.getElementById('transactions-tbody').innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center">
+              <div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Error: ${error.message}</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+    }
+    
+    // Initialize
+    loadTransactionsData();
+    
+    // Add additional styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .financial-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      
+      .stat-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+      
+      .stat-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      
+      .progress-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .progress-bar {
+        flex: 1;
+        height: 10px;
+        background: var(--border);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      
+      .progress-fill {
+        height: 100%;
+        background: var(--success);
+        transition: width 0.3s ease;
+      }
+      
+      .progress-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        min-width: 40px;
+      }
+      
+      .payment-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .method-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: var(--surface-light);
+        border-radius: 8px;
+      }
+      
+      .method-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 18px;
+      }
+      
+      .method-info {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .method-name {
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+      
+      .method-percent {
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+      
+      .transactions-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      
+      .transactions-table th,
+      .transactions-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      
+      .transactions-table th {
+        background: var(--surface-light);
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+      
+      .transactions-table tr:hover {
+        background: var(--hover-bg);
+      }
+      
+      .chart-placeholder {
+        text-align: center;
+        padding: 40px 20px;
+        background: var(--surface-light);
+        border-radius: 10px;
+      }
+      
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+      
+      .analytics-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        background: var(--surface-light);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      
+      .analytics-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+        flex-shrink: 0;
+      }
+      
+      .bg-primary { background: var(--primary); }
+      .bg-success { background: var(--success); }
+      .bg-danger { background: var(--danger); }
+      .bg-info { background: var(--info); }
+      
+      .analytics-info h3 {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin: 0 0 4px 0;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      
+      .analytics-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 4px 0;
+      }
+      
+      .analytics-change {
+        font-size: 12px;
+        margin: 0;
+        font-weight: 500;
+      }
+      
+      .positive { color: var(--success); }
+      .negative { color: var(--danger); }
+      .neutral { color: var(--text-muted); }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
